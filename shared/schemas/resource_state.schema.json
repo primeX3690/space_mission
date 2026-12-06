@@ -1,0 +1,22 @@
+{
+  "$id": "astroevo/resource_state/v1",
+  "type": "object",
+  "required": ["node", "t", "battery_wh", "battery_capacity_wh", "cpu_total", "mem_total_mb", "storage_total_mb", "downlink_bps", "isl_bps", "temp_c", "temp_limit_c"],
+  "properties": {
+    "node": {"type": "string", "minLength": 1},
+    "t": {"type": "number"},
+    "battery_wh": {"type": "number", "minimum": 0},
+    "battery_capacity_wh": {"type": "number", "minimum": 0},
+    "solar_w": {"type": "number", "minimum": 0},
+    "base_load_w": {"type": "number", "minimum": 0},
+    "cpu_total": {"type": "number", "minimum": 0},
+    "mem_total_mb": {"type": "number", "minimum": 0},
+    "storage_total_mb": {"type": "number", "minimum": 0},
+    "storage_used_mb": {"type": "number", "minimum": 0},
+    "downlink_bps": {"type": "number", "minimum": 0},
+    "isl_bps": {"type": "number", "minimum": 0},
+    "temp_c": {"type": "number"},
+    "temp_limit_c": {"type": "number"},
+    "healthy": {"type": "boolean"}
+  }
+}

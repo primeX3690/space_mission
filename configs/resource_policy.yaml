@@ -1,0 +1,12 @@
+version: rp-1
+classes:
+  CRITICAL:   {min_soc: 0.05, thermal_margin_c: 0.0,  resource_fraction: 1.00, sheddable: false}
+  HIGH:       {min_soc: 0.20, thermal_margin_c: 3.0,  resource_fraction: 0.95, sheddable: true}
+  NORMAL:     {min_soc: 0.35, thermal_margin_c: 6.0,  resource_fraction: 0.85, sheddable: true}
+  DEFERRABLE: {min_soc: 0.50, thermal_margin_c: 10.0, resource_fraction: 0.70, sheddable: true}
+degradation:
+  enter: [0.80, 0.92, 0.98]
+  leave: [0.65, 0.78, 0.90]
+cascade: {window_s: 120, guard_failures: 2, trip_failures: 4, quiet_s: 180}
+breaker: {failure_threshold: 3, cooldown_s: 30, max_cooldown_s: 600}
+lease_ttl_s: 60

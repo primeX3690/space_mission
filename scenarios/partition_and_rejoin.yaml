@@ -1,0 +1,17 @@
+name: partition_and_rejoin
+description: Constellation splits, each side keeps operating under local policy, then the cut heals. Buffered critical data is delivered and one leader remains.
+requirements: [ZG-06, ZG-08, ZG-10, ZG-12]
+constellation: {planes: 3, per_plane: 4, seed: 4}
+settle_s: 45
+duration_s: 200
+traffic: {start_s: 10, stop_s: 60, spacing_s: 1.0, priority: CRITICAL, ttl_s: 900}
+events:
+  - {t: 5, action: partition, group: [S00, S01, S02, S03]}
+  - {t: 70, action: heal}
+checks:
+  - {id: P1, req: ZG-10, metric: delivery_ratio, op: ">=", value: 0.99}
+  - {id: P2, req: ZG-12, metric: single_leader_after_heal, op: "==", value: true}
+  - {id: P3, req: ZG-10, metric: rejoin_time_s, op: "<=", value: 45.0}
+  - {id: P4, req: ZG-06, metric: store_left_in_queues, op: "==", value: 0}
+  - {id: P5, req: ZG-08, metric: partition_duration_s, op: ">=", value: 60.0}
+  - {id: P6, req: ZG-10, metric: duplicates_delivered, op: "==", value: 0}

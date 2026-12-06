@@ -1,0 +1,15 @@
+name: multi_link_partition
+description: A group is cut off by severing all links crossing the boundary and never heals. Minority must lose exclusive authority; data must be buffered, not falsely delivered.
+requirements: [ZG-06, ZG-08, ZG-09]
+constellation: {planes: 3, per_plane: 4, seed: 4}
+settle_s: 45
+duration_s: 80
+traffic: {start_s: 10, spacing_s: 1.0, priority: HIGH, ttl_s: 900}
+events:
+  - {t: 5, action: partition, group: [S00, S01, S02, S03]}
+checks:
+  - {id: M1, req: ZG-09, metric: minority_exclusive_denied, op: "==", value: true}
+  - {id: M2, req: ZG-09, metric: majority_exclusive_allowed, op: "==", value: true}
+  - {id: M3, req: ZG-06, metric: store_enqueued, op: ">", value: 0}
+  - {id: M4, req: ZG-06, metric: delivery_ratio, op: "<", value: 1.0}
+  - {id: M5, req: ZG-10, metric: duplicates_delivered, op: "==", value: 0}

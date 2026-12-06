@@ -1,0 +1,24 @@
+name: replayed_message_attack
+description: An attacker replays a captured ground command, injects forged data frames, uses a revoked key, and (holding the leaked fleet root key) forges a command with a valid MAC but no ground signature. Nothing may be applied twice, accepted or delivered.
+requirements: [ZG-11, SG-17]
+constellation: {planes: 3, per_plane: 4, seed: 13, gateways: [S00]}
+ground_present: true
+settle_s: 45
+duration_s: 120
+events:
+  - {t: 2, action: ground_cmd, via: S00, cmd: set_downlink_rate, capture: cmd1}
+  - {t: 40, action: replay, name: cmd1, to: [S11, S12, S13]}
+  - {t: 41, action: ground_cmd, via: S00, cmd: forged_cmd, forge: true}
+  - {t: 43, action: ground_cmd, via: S00, cmd: root_key_forged_cmd, forge: mac_only}
+  - {t: 45, action: forge_data, at: S11, as_src: S02, dst: S23, count: 5}
+  - {t: 50, action: revoke_key, node: S03}
+  - {t: 52, action: send, src: S03, dst: S22, count: 3, priority: NORMAL}
+checks:
+  - {id: A1, req: ZG-11, metric: replays_applied, op: "==", value: 0}
+  - {id: A2, req: SG-17, metric: forged_accepted, op: "==", value: 0}
+  - {id: A3, req: ZG-11, metric: rejected_REPLAY, op: ">=", value: 1}
+  - {id: A4, req: SG-17, metric: rejected_BAD_TAG, op: ">=", value: 1}
+  - {id: A5, req: SG-17, metric: rejected_KEY_REVOKED, op: ">=", value: 1}
+  - {id: A6, req: SG-17, metric: delivery_ratio, op: "==", value: 0.0}
+  - {id: A7, req: ZG-11, metric: forged_commands_applied, op: "==", value: 0}
+  - {id: A8, req: SG-18, metric: commands_rejected_unauthenticated, op: ">=", value: 1}

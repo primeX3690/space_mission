@@ -1,0 +1,16 @@
+name: compute_resource_exhaustion
+description: Demand far exceeds compute capacity. Nothing may exceed a node budget; critical work must run; lower classes are deferred or shed first.
+requirements: [SG-02, SG-06, SG-14]
+constellation: {planes: 2, per_plane: 3, seed: 10}
+settle_s: 10
+duration_s: 300
+grid:
+  node: {cpu_total: 4.0}
+events:
+  - {t: 1, action: add_tasks, mix: [DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH], cpu: 1.0, duration_s: 100000}
+  - {t: 30, action: add_tasks, mix: [CRITICAL, CRITICAL, CRITICAL, CRITICAL, CRITICAL, CRITICAL], cpu: 1.5, prefix: CRIT, duration_s: 100000}
+checks:
+  - {id: C1, req: SG-06, metric: resource_budget_violations, op: "==", value: 0}
+  - {id: C2, req: SG-06, metric: max_cpu_utilisation, op: "<=", value: 1.0}
+  - {id: C3, req: SG-14, metric: critical_not_lost, op: "==", value: true}
+  - {id: C4, req: SG-14, metric: tasks_shed, op: ">=", value: 1}

@@ -1,0 +1,14 @@
+name: thermal_budget_exceeded
+description: Hot nodes are offered heat-heavy tasks. Admission must refuse or defer rather than exceed the thermal limit.
+requirements: [SG-02, SG-05]
+constellation: {planes: 2, per_plane: 3, seed: 6}
+settle_s: 10
+duration_s: 2400
+grid:
+  node: {temp_c: 52.0, temp_limit_c: 60.0, ambient_c: 10.0, thermal_r_k_per_w: 0.5, thermal_tau_s: 900.0, base_load_w: 10.0}
+events:
+  - {t: 1, action: add_tasks, mix: [HIGH, HIGH, NORMAL, NORMAL, NORMAL, DEFERRABLE, DEFERRABLE, DEFERRABLE], cpu: 0.4, power_w: 3.0, heat_w: 60.0, duration_s: 1500}
+checks:
+  - {id: T1, req: SG-05, metric: thermal_limit_violations, op: "==", value: 0}
+  - {id: T2, req: SG-05, metric: admission_deferrals, op: ">=", value: 1}
+  - {id: T3, req: SG-05, metric: max_temp_c, op: "<=", value: 60.0}

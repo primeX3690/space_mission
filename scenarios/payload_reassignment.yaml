@@ -1,0 +1,20 @@
+name: payload_reassignment
+description: SAR tasks may only run where capability and permission exist. When the capable nodes fail, tasks move to the remaining capable node, and are held (not misplaced) when none is left.
+requirements: [SG-08, SG-13, SG-16]
+constellation: {planes: 2, per_plane: 4, seed: 9}
+settle_s: 10
+duration_s: 400
+grid:
+  node: {}
+  overrides:
+    S00: {payload_caps: [sar], permissions: [sar_tasking]}
+    S01: {payload_caps: [sar], permissions: [sar_tasking]}
+events:
+  - {t: 1, action: add_tasks, count: 3, priority: HIGH, cpu: 1.0, prefix: SAR, payload_caps: [sar], permissions: [sar_tasking]}
+  - {t: 20, action: fail_grid_nodes, nodes: [S00]}
+  - {t: 200, action: fail_grid_nodes, nodes: [S01]}
+checks:
+  - {id: Y1, req: SG-08, metric: payload_violations, op: "==", value: 0}
+  - {id: Y2, req: SG-13, metric: tasks_migrated, op: ">=", value: 1}
+  - {id: Y3, req: SG-08, metric: tasks_running, op: "==", value: 0}
+  - {id: Y4, req: SG-16, metric: resource_budget_violations, op: "==", value: 0}

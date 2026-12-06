@@ -1,0 +1,22 @@
+{
+  "$id": "astroevo/message_envelope/v1",
+  "type": "object",
+  "required": ["version", "mtype", "src", "dst", "msg_id", "counter", "t_sent", "ttl_s", "priority", "hops", "payload", "profile", "tag"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "mtype": {"type": "string", "enum": ["HELLO", "HEARTBEAT", "DATA", "GROUND_CMD", "LEASE", "STATE_SYNC", "LSA", "ACK"]},
+    "src": {"type": "string", "minLength": 1},
+    "dst": {"type": "string", "minLength": 1},
+    "msg_id": {"type": "string", "minLength": 1},
+    "counter": {"type": "integer", "minimum": 0},
+    "t_sent": {"type": "number"},
+    "ttl_s": {"type": "number", "minimum": 0},
+    "priority": {"type": "string", "enum": ["CRITICAL", "HIGH", "NORMAL", "DEFERRABLE"]},
+    "hops": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"},
+    "profile": {"type": "string", "minLength": 1},
+    "tag": {"type": "string"},
+    "via": {"type": "string"}
+  }
+}

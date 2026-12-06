@@ -1,0 +1,11 @@
+name: post_quantum_crypto_interop
+description: Nodes using two approved MAC profiles (SHA3 and SHA2 based) interoperate under the crypto-agility policy. Reports whether a PQ asymmetric backend is present; ML-KEM/ML-DSA interop itself is only exercised when liboqs is installed.
+requirements: [SG-17, SG-18]
+constellation: {planes: 3, per_plane: 4, seed: 14}
+node_mac_profiles: {S01: SYM-HMAC-SHA2-256-v1, S02: SYM-HMAC-SHA2-256-v1, S10: SYM-HMAC-SHA2-256-v1, S22: SYM-HMAC-SHA2-256-v1}
+settle_s: 45
+duration_s: 60
+traffic: {spacing_s: 0.5, priority: NORMAL}
+checks:
+  - {id: Q1, req: SG-18, metric: delivery_ratio, op: ">=", value: 0.99}
+  - {id: Q2, req: SG-17, metric: security_rejections, op: "==", value: 0}

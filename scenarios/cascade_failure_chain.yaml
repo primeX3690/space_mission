@@ -1,0 +1,17 @@
+name: cascade_failure_chain
+description: Four of ten nodes fail within seconds under 67% load. Protection must keep every survivor within budget, keep critical work alive and trip the cascade guard.
+requirements: [SG-11, SG-12, SG-13, SG-14]
+constellation: {planes: 2, per_plane: 5, seed: 12}
+settle_s: 10
+duration_s: 300
+grid:
+  node: {cpu_total: 4.0}
+events:
+  - {t: 1, action: add_tasks, mix: [CRITICAL, CRITICAL, CRITICAL, CRITICAL, HIGH, HIGH, HIGH, HIGH, HIGH, HIGH, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, NORMAL, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE], cpu: 0.9}
+  - {t: 20, action: fail_grid_nodes, nodes: [S00, S01, S02, S03]}
+checks:
+  - {id: K1, req: SG-12, metric: resource_budget_violations, op: "==", value: 0}
+  - {id: K2, req: SG-12, metric: max_cpu_utilisation, op: "<=", value: 1.0}
+  - {id: K3, req: SG-14, metric: critical_not_lost, op: "==", value: true}
+  - {id: K4, req: SG-12, metric: cascade_trips, op: ">=", value: 1}
+  - {id: K5, req: SG-11, metric: nodes_active, op: "==", value: 6}

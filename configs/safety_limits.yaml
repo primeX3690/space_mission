@@ -1,0 +1,4 @@
+# PLACEHOLDER limits for simulation. Flight values MUST come from validated thermal/power analysis.
+power:  {hard_soc_floor: 0.02, safe_exit_min_soc: 0.45}
+thermal: {default_limit_c: 60.0, safe_exit_margin_c: 8.0}
+storage: {max_fill_fraction: 0.9}

@@ -1,0 +1,15 @@
+# Crypto-agility policy (SG-18). Profiles are named+versioned; default-deny for anything not listed.
+approved_profiles: [SYM-HMAC-SHA3-256-v1, SYM-HMAC-SHA2-256-v1, SYM-AES256GCM-v1, KEM-ML-KEM-768-v1, SIG-ML-DSA-65-v1, SIG-SLH-DSA-SHA2-128s-v1]
+deprecated_profiles: []
+forbidden_profiles: [LEGACY-HMAC-SHA1-v0]
+mesh_mac_profile: SYM-HMAC-SHA3-256-v1
+ground_command_sig_profile: SIG-ML-DSA-65-v1
+key_establishment_profile: KEM-ML-KEM-768-v1
+require_pq_for_ground_commands: true
+replay_window: 64
+auth_fail_threshold: 5
+auth_fail_window_s: 30
+quarantine_s: 120
+key_rotation_s: 3600
+key_grace_s: 120
+min_protocol_version: 1

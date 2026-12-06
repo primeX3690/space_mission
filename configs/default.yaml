@@ -1,0 +1,26 @@
+# Top-level defaults. Every value is a SIMULATION placeholder until replaced by mission analysis.
+project: astroevo-space-grid-os
+config_version: 1
+seed: 7
+simulation:
+  tick_s: 0.5
+  constellation: {planes: 3, per_plane: 4}
+  gateways: [S00, S11]
+node:
+  hello_s: 2.0
+  neighbor_timeout_s: 7.0
+  lsa_s: 15.0
+  lsa_max_age_s: 46.0
+  lease_s: 9.0
+  default_ttl_s: 600.0
+  max_hops: 24
+  store_bytes: 256000
+  store_packets: 512
+  ground_timeout_s: 60.0
+files:
+  network: configs/network.yaml
+  autonomy: configs/autonomy_policy.yaml
+  resource: configs/resource_policy.yaml
+  safety: configs/safety_limits.yaml
+  crypto: configs/crypto_policy.yaml
+  logging: configs/logging.yaml

@@ -1,0 +1,16 @@
+{
+  "$id": "astroevo/event_log_record/v1",
+  "type": "object",
+  "required": ["seq", "t", "node", "kind", "req", "data", "prev", "hash"],
+  "additionalProperties": false,
+  "properties": {
+    "seq": {"type": "integer", "minimum": 0},
+    "t": {"type": "number"},
+    "node": {"type": "string"},
+    "kind": {"type": "string", "minLength": 1},
+    "req": {"type": ["string", "null"]},
+    "data": {"type": "object"},
+    "prev": {"type": "string", "minLength": 64},
+    "hash": {"type": "string", "minLength": 64}
+  }
+}

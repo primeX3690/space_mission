@@ -1,0 +1,14 @@
+name: lossy_links_reliable_delivery
+description: 20% packet loss on every link with end-to-end AEAD payload encryption. Reliable DATA (ACK + bounded retransmission) must still arrive, ciphertext must decrypt, and retries must stay within budget and drain.
+requirements: [ZG-05, ZG-06, SG-17]
+constellation: {planes: 3, per_plane: 4, seed: 15, link: {loss: 0.2}}
+node: {encrypt_payload: true}
+settle_s: 60
+duration_s: 340
+traffic: {start_s: 0, stop_s: 40, spacing_s: 1.0, priority: HIGH, reliable: true}
+checks:
+  - {id: R1, req: ZG-05, metric: delivery_ratio, op: ">=", value: 0.97}
+  - {id: R2, req: ZG-06, metric: reliable_pending, op: "==", value: 0}
+  - {id: R3, req: ZG-05, metric: retransmissions, op: ">", value: 0}
+  - {id: R4, req: SG-17, metric: decrypt_failures, op: "==", value: 0}
+  - {id: R5, req: ZG-06, metric: reliable_giveups, op: "<=", value: 1}

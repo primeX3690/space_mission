@@ -1,0 +1,24 @@
+{
+  "$id": "astroevo/mission_task/v1",
+  "type": "object",
+  "required": ["task_id", "priority", "duration_s", "power_w", "heat_w", "cpu", "mem_mb", "storage_mb", "bw_bps"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "priority": {"type": "string", "enum": ["CRITICAL", "HIGH", "NORMAL", "DEFERRABLE"]},
+    "duration_s": {"type": "number", "minimum": 0},
+    "power_w": {"type": "number", "minimum": 0},
+    "heat_w": {"type": "number", "minimum": 0},
+    "cpu": {"type": "number", "minimum": 0},
+    "mem_mb": {"type": "number", "minimum": 0},
+    "storage_mb": {"type": "number", "minimum": 0},
+    "bw_bps": {"type": "number", "minimum": 0},
+    "link": {"type": "string", "enum": ["downlink", "isl"]},
+    "payload_caps": {"type": "array", "items": {"type": "string"}},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "depends_on": {"type": "array", "items": {"type": "string"}},
+    "deadline": {"type": ["number", "null"]},
+    "pinned_node": {"type": ["string", "null"]},
+    "migratable": {"type": "boolean"},
+    "state": {"type": "string", "enum": ["PENDING", "RUNNING", "DEFERRED", "REJECTED", "SHED", "DONE", "MIGRATING"]}
+  }
+}

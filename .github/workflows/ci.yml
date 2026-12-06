@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python-and-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python tools/build_native.py
+      - run: python tools/validate_config.py
+      - run: python tools/gen_test_vectors.py --check
+      - run: python -m unittest discover -s tests -t . -p "test_*.py"
+      - run: python tools/check_traceability.py
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo generate-lockfile
+        working-directory: core_swarm_mesh
+      - run: cargo test --locked
+        working-directory: core_swarm_mesh
+      - run: cargo clippy --locked -- -D warnings
+        working-directory: core_swarm_mesh

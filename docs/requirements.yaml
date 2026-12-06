@@ -1,0 +1,126 @@
+requirements:
+- id: ZG-01
+  title: Local autonomy
+  statement: Each node can execute pre-approved mission policies while the ground link is unavailable.
+- id: ZG-02
+  title: Ground-link loss
+  statement: Detect ground-contact loss or expiry and enter a configured autonomous operating mode; do not wait indefinitely
+    for commands.
+- id: ZG-03
+  title: Peer discovery
+  statement: Discover and maintain neighbour/link state using freshness limits and link-quality measurements.
+- id: ZG-04
+  title: Dynamic topology
+  statement: Recompute usable topology after link/node changes.
+- id: ZG-05
+  title: Alternate routing
+  statement: Reroute packets around failed links/nodes when a viable path exists.
+- id: ZG-06
+  title: Store-carry-forward
+  statement: When no route exists, queue eligible data with expiry, priority, and storage limits; forward it at a later contact.
+- id: ZG-07
+  title: Multi-node failure
+  statement: Test at least five simultaneous satellite/node failures in a configurable constellation; measure delivery ratio,
+    recovery time, and partition impact.
+- id: ZG-08
+  title: Network partition
+  statement: Detect or infer disconnected components; each partition follows deterministic safe policies and does not assume
+    global consensus is available.
+- id: ZG-09
+  title: Partition-safe decisions
+  statement: Do not require a global vote for every local decision. Clearly separate local decisions from decisions that require
+    quorum/authority.
+- id: ZG-10
+  title: Rejoin/reconciliation
+  statement: When partitions reconnect, reconcile topology, queued data, membership, mission state, and event logs using documented
+    conflict rules.
+- id: ZG-11
+  title: No stale authority
+  statement: Expire stale peer status, leases, commands, and leader/role claims; reject replayed or expired messages.
+- id: ZG-12
+  title: No permanent leader dependency
+  statement: If the design uses coordinators or temporary leaders, define election, timeout, handover, split-brain prevention,
+    and leader-loss behaviour. Local safety must not depend on a leader.
+- id: ZG-13
+  title: Bounded autonomy
+  statement: Ground-independent actions are limited by a signed/authorized policy, resource budgets, mission constraints,
+    and safe-state rules.
+- id: ZG-14
+  title: Ground return
+  statement: Restore ground connectivity without abruptly overriding active safe operations; reconcile commands according
+    to authority, freshness, and mission policy.
+- id: ZG-15
+  title: Degraded operation
+  statement: If routes or capacity are unavailable, preserve priority data and safe behaviour rather than claiming guaranteed
+    delivery.
+- id: ZG-16
+  title: Evidence
+  statement: Produce reproducible fault-injection scenarios, event logs, metrics, and pass/fail reports for each requirement.
+- id: SG-01
+  title: Resource state
+  statement: Track power/battery, compute, memory/storage, link capacity, thermal headroom, and payload demand with timestamp
+    and confidence.
+- id: SG-02
+  title: Budget enforcement
+  statement: Reject or defer workloads that exceed safe resource budgets.
+- id: SG-03
+  title: Priority classes
+  statement: Define mission-critical, high, normal, and deferrable tasks; policies must be configurable and auditable.
+- id: SG-04
+  title: Power-aware scheduling
+  statement: Account for eclipse forecasts, battery reserve, solar generation estimates, and safe power margins.
+- id: SG-05
+  title: Thermal-aware scheduling
+  statement: Prevent workload allocations that exceed validated thermal limits or available cooling/radiator capability.
+- id: SG-06
+  title: Compute and storage admission
+  statement: Admit tasks only when compute, memory, storage, and timing requirements fit.
+- id: SG-07
+  title: Communications budgeting
+  statement: Allocate bandwidth and contacts by mission priority; prevent low-priority traffic from starving critical telemetry/control.
+- id: SG-08
+  title: Payload sharing
+  statement: Share/reassign payload tasks only where the receiving satellite has compatible payload capability, permission,
+    geometry, power, compute, and communications.
+- id: SG-09
+  title: Dependency graph
+  statement: Maintain task/service/resource dependencies and identify affected dependants after a failure.
+- id: SG-10
+  title: Failure detection
+  statement: Use timeouts, health telemetry, link status, and confidence-aware rules; distinguish a failed node from a temporarily
+    unreachable one where possible.
+- id: SG-11
+  title: Fault containment
+  statement: Isolate failed or untrusted components and limit retries, message storms, and resource exhaustion.
+- id: SG-12
+  title: Cascade prevention
+  statement: Evaluate dependency propagation and stop unsafe automatic retries/reassignments; enforce circuit-breaker/rate-limit
+    policies.
+- id: SG-13
+  title: Reallocation
+  statement: Reassign eligible tasks to healthy nodes only after capacity and policy checks.
+- id: SG-14
+  title: Safe degradation
+  statement: When remaining capacity is insufficient, shed deferrable tasks in priority order and preserve defined minimum
+    safe services.
+- id: SG-15
+  title: Recovery
+  statement: Require health checks and staged re-entry before a recovered node or service receives full workload.
+- id: SG-16
+  title: No unsafe split-brain
+  statement: Resource ownership and exclusive payload/task assignments need explicit lease, fencing, or conflict-resolution
+    rules.
+- id: SG-17
+  title: Security
+  statement: Authenticate peers, protect message integrity/confidentiality where needed, manage key lifecycle, reject replay,
+    and isolate failed authentication.
+- id: SG-18
+  title: Quantum-resistant crypto agility
+  statement: Select standardized algorithms from a reviewed configuration; support versioning and migration without hard-coding
+    an unreviewed bespoke cipher.
+- id: SG-19
+  title: Safe update/configuration
+  statement: Authenticate software/configuration updates and support rollback/recovery policies appropriate to the mission.
+- id: SG-20
+  title: Evidence
+  statement: Test cascade containment, resource exhaustion, crypto integration, node loss, and recovery with repeatable metrics.

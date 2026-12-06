@@ -1,0 +1,16 @@
+name: failed_node_rejoin
+description: A node fails, is detected, tasks move off it after lease expiry, the node returns cold and is re-admitted only through staged probation.
+requirements: [SG-10, SG-13, SG-15, SG-16]
+constellation: {planes: 3, per_plane: 4, seed: 8}
+settle_s: 45
+duration_s: 520
+grid: {mesh_coupled: true, observer: S00, lease_ttl_s: 60}
+events:
+  - {t: 1, action: add_tasks, count: 12, priority: NORMAL, cpu: 1.0}
+  - {t: 20, action: kill_nodes, nodes: [S11]}
+  - {t: 140, action: revive_nodes, nodes: [S11]}
+checks:
+  - {id: R1, req: SG-15, metric: rejoin_completed, op: ">=", value: 1}
+  - {id: R2, req: SG-15, metric: nodes_active, op: "==", value: 12}
+  - {id: R3, req: SG-13, metric: tasks_running, op: "==", value: 12}
+  - {id: R4, req: SG-16, metric: resource_budget_violations, op: "==", value: 0}

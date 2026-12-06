@@ -1,0 +1,15 @@
+name: five_satellite_failures
+description: Five simultaneous node failures in a 30-node constellation. Measures delivery, recovery time, detection quality and message overhead.
+requirements: [ZG-05, ZG-07, SG-10]
+constellation: {planes: 5, per_plane: 6, seed: 3}
+settle_s: 45
+duration_s: 100
+traffic: {start_s: 0, spacing_s: 1.0, priority: NORMAL}
+events:
+  - {t: 10, action: kill_nodes, nodes: [S01, S12, S23, S34, S40]}
+checks:
+  - {id: F1, req: ZG-07, metric: recovery_time_s, op: "<=", value: 12.0}
+  - {id: F2, req: ZG-07, metric: delivery_ratio, op: ">=", value: 0.95}
+  - {id: F3, req: SG-10, metric: fd_false_positive_failed, op: "==", value: 0}
+  - {id: F4, req: SG-10, metric: fd_false_negative, op: "==", value: 0}
+  - {id: F5, req: ZG-07, metric: net_bytes, op: ">", value: 0}

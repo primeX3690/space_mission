@@ -1,0 +1,10 @@
+[project]
+name = "astroevo-space-grid-os"
+version = "0.1.0"
+description = "Zero-Ground swarm autonomy and resource-aware Space Grid OS (reference implementation + simulation)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "PyYAML>=6.0", "cryptography>=42.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

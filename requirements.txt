@@ -1,0 +1,5 @@
+numpy>=1.26
+PyYAML>=6.0
+cryptography>=42.0
+# optional, for ML-KEM / ML-DSA interop tests (also needs the liboqs C library):
+# liboqs-python

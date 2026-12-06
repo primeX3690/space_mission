@@ -1,0 +1,13 @@
+name: single_link_failure
+description: One inter-satellite link is cut; routing must reconverge and traffic must keep flowing over the alternate path.
+requirements: [ZG-04, ZG-05]
+constellation: {planes: 3, per_plane: 4, seed: 2}
+settle_s: 40
+duration_s: 60
+traffic: {spacing_s: 0.5, priority: NORMAL}
+events:
+  - {t: 5, action: cut_link, a: S00, b: S01}
+checks:
+  - {id: L1, req: ZG-05, metric: recovery_time_s, op: "<=", value: 12.0}
+  - {id: L2, req: ZG-05, metric: delivery_ratio, op: ">=", value: 0.95}
+  - {id: L3, req: ZG-04, metric: fd_false_positive_failed, op: "==", value: 0}

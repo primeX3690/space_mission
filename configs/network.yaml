@@ -1,0 +1,4 @@
+link: {latency_s: 0.02, capacity_Bps: 500000, loss: 0.0}
+topology: walker_torus       # intra-plane ring + same-slot inter-plane links
+max_isl_range_m: 5000000     # physics-driven contact plans
+grazing_altitude_m: 100000   # LOS must clear Earth + this atmosphere margin

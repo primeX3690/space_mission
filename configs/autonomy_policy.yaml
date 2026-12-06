@@ -1,0 +1,10 @@
+# Bounded autonomy bundle (ZG-13). In flight this file is SIGNED by ground; the simulation seals it at load with the
+# provisioning key. Never ship an unsealed policy.
+autonomy:
+  policy_id: AP-001
+  valid_from: 0
+  valid_until: 1000000000
+  max_autonomous_s: 86400
+  allowed_actions: [maintain_attitude, maintain_power_positive, emit_beacon, store_critical_data,
+                    reroute_traffic, run_payload_task, shed_deferrable]
+  action_budget: {run_payload_task: 1000}

@@ -1,0 +1,16 @@
+name: eclipse_low_power
+description: Every satellite enters eclipse with a low battery. Deferrable work must wait, critical work must run, and no battery may fall below the hard floor.
+requirements: [SG-02, SG-04]
+constellation: {planes: 2, per_plane: 3, seed: 5}
+settle_s: 10
+duration_s: 3600
+grid:
+  node: {battery_wh: 42.0, solar_w: 60.0, base_load_w: 20.0, eclipses: [[0, 2400]]}
+events:
+  - {t: 1, action: add_tasks, mix: [CRITICAL, CRITICAL, HIGH, HIGH, NORMAL, NORMAL, DEFERRABLE, DEFERRABLE, DEFERRABLE, DEFERRABLE], cpu: 0.5, power_w: 22.0, heat_w: 5.0, duration_s: 1800}
+checks:
+  - {id: E1, req: SG-04, metric: critical_not_lost, op: "==", value: true}
+  - {id: E2, req: SG-04, metric: admission_deferrals, op: ">=", value: 1}
+  - {id: E3, req: SG-04, metric: soc_floor_violations, op: "==", value: 0}
+  - {id: E4, req: SG-02, metric: resource_budget_violations, op: "==", value: 0}
+  - {id: E5, req: SG-04, metric: tasks_running, op: "<", value: 10}

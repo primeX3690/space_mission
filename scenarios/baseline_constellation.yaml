@@ -1,0 +1,13 @@
+name: baseline_constellation
+description: 12-node constellation, healthy operation. Establishes the zero-fault reference for every other scenario.
+requirements: [ZG-03, ZG-04, ZG-05, ZG-12, SG-17]
+constellation: {planes: 3, per_plane: 4, seed: 1}
+settle_s: 45
+duration_s: 60
+traffic: {spacing_s: 1.0, priority: NORMAL}
+checks:
+  - {id: B1, req: ZG-05, metric: delivery_ratio, op: ">=", value: 0.99}
+  - {id: B2, req: SG-17, metric: security_rejections, op: "==", value: 0}
+  - {id: B3, req: ZG-16, metric: event_log_chain_ok, op: "==", value: true}
+  - {id: B4, req: ZG-03, metric: fd_false_positive_failed, op: "==", value: 0}
+  - {id: B5, req: ZG-06, metric: duplicates_delivered, op: "==", value: 0}

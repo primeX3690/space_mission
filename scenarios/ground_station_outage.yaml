@@ -1,0 +1,18 @@
+name: ground_station_outage
+description: Ground contact disappears while an attacker holding the fleet root key keeps broadcasting forged beacons. Every node must still enter bounded autonomous mode, ISL traffic keeps flowing and unapproved actions stay denied.
+requirements: [ZG-01, ZG-02, ZG-11, ZG-13]
+constellation: {planes: 3, per_plane: 4, seed: 11, gateways: [S00, S11]}
+ground_present: true
+settle_s: 45
+duration_s: 130
+traffic: {start_s: 70, spacing_s: 1.0, priority: CRITICAL}
+events:
+  - {t: 5, action: ground, state: "off"}
+  - {t: 30, action: forge_beacon, at: [S00, S11, S13, S20]}
+  - {t: 60, action: forge_beacon, at: [S00, S02, S10, S22]}
+checks:
+  - {id: G1, req: ZG-02, metric: autonomous_nodes, op: "==", value: 12}
+  - {id: G2, req: ZG-02, metric: delivery_ratio, op: ">=", value: 0.99}
+  - {id: G3, req: ZG-13, metric: unauthorized_actions_allowed, op: "==", value: 0}
+  - {id: G4, req: ZG-02, metric: safe_mode_nodes, op: "==", value: 0}
+  - {id: G5, req: ZG-11, metric: commands_rejected_unauthenticated, op: ">=", value: 1}
